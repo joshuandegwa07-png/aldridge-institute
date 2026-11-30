@@ -481,6 +481,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function course() { return COURSES.filter(function (c) { return c.id === state.current; })[0] || COURSES[0]; }
+  function examSig(C) {
+    var s = JSON.stringify(C.exam.map(function (Q) { return [Q[0], Q[1]]; })), h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36) + '.' + s.length;
+  }
   function prog(id) { if (!state.prog[id]) state.prog[id] = { done: [], lesson: 0, picks: {}, exam: {}, graded: null }; return state.prog[id]; }
   function allDone(C) { var P = prog(C.id); return C.lessons.every(function (_, i) { return P.done[i]; }); }
   // ---- Accounts (Supabase). Without it, the site runs in test mode inside this browser. ----
@@ -987,6 +992,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return;
     }
     var g = P.graded, N = C.exam.length;
+    // If the question set or option order changed since this attempt began, clear unsubmitted picks
+    // so a saved pick never points at a different option.
+    var sig = examSig(C);
+    if (P.esig !== sig) { if (!g) { P.exam = {}; P.order = null; } P.esig = sig; save(); }
     if (!P.order || P.order.length !== N) {
       // Show each question's options in a random order, fixed for this attempt.
       P.order = C.exam.map(function (Q) {
