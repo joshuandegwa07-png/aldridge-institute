@@ -85,7 +85,8 @@
 (function(){
   var SUPABASE_URL = "https://odvbehqhflzoljeoinxi.supabase.co";
   var SUPABASE_KEY = "sb_publishable_S0WAnM8ZoEHFeCiD54QA3A__efoI4ZZ";
-  var ORG = "The Aldridge Institute";
+  var ORG = "Aldridge Institute";
+  var ORG_ID = "147065932"; // LinkedIn company page ID: shows the Aldridge logo on certificates
   var PAGE = "https://aldridgeinstitute.com/verify.html";
 
   document.getElementById("yr").textContent = new Date().getFullYear();
@@ -98,12 +99,12 @@
     var p = new URLSearchParams({
       startTask: "CERTIFICATION_NAME",
       name: c.course_title,
-      organizationName: ORG,
       issueYear: String(d.getFullYear()),
       issueMonth: String(d.getMonth() + 1),
       certUrl: link,
       certId: c.id
     });
+    if (/^\d+$/.test(ORG_ID)) p.set("organizationId", ORG_ID); else p.set("organizationName", ORG);
     return "https://www.linkedin.com/profile/add?" + p.toString();
   }
 
