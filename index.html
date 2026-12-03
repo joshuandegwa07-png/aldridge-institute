@@ -241,6 +241,7 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
   <a class="brand" href="#home"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: var(--sun); display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 400; font-size: 24px">A</span>Aldridge Institute</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="nav" id="main-nav" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
     <a href="#courses" data-nav="courses">Courses</a>
     <a href="#challenge" data-nav="challenge">Challenge</a>
     <a href="#certificate" data-nav="certificate" id="nav-certs" hidden>My certificates</a>
@@ -738,20 +739,41 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     ['How it makes money', 'The business behind places you already know.', ['restaurant-business', 'airlines-business', 'theme-parks', 'space-industry', 'cars-auto']],
     ['Life skills', 'Things school rarely teaches, that everyone uses.', ['ai-at-work', 'psychology-money', 'travel-points', 'negotiation', 'speaking-body-language', 'cybersecurity-everyday', 'crypto-basics']]
   ];
+  var exQuery = '';
   function renderExplore() {
-    var el = $('v-explore'), all = COURSES.filter(function (c) { return c.section === 'Explore'; }), shown = {};
-    var html = '<div class="stack"><h1 class="sm">Courses</h1><div><div class="seg"><a href="#courses">By major</a><a href="#explore" aria-current="page">Beyond your major</a></div></div><p class="lede" style="max-width: 680px">Courses for the curious: wine and coffee, sneakers and F1, AI and negotiation. Same format as every Aldridge course: five short lessons, about 30 minutes, and a certificate when you pass.</p><p class="muted" style="margin: 0">' + all.length + ' courses</p></div>';
-    EXPLORE_THEMES.forEach(function (t) {
-      var cs = t[2].map(function (id) { return all.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean);
-      if (!cs.length) return;
-      cs.forEach(function (c) { shown[c.id] = 1; });
-      html += '<div class="block" style="margin-top: 32px"><h2>' + esc(t[0]) + '</h2><p class="muted" style="margin: -4px 0 16px">' + esc(t[1]) + '</p><div class="grid3">' + cs.map(courseCardHTML).join('') + '</div></div>';
-    });
-    var rest = all.filter(function (c) { return !shown[c.id]; });
-    if (rest.length) html += '<div class="block" style="margin-top: 32px"><h2>More to explore</h2><div class="grid3">' + rest.map(courseCardHTML).join('') + '</div></div>';
-    html += '<p class="muted" style="margin-top: 40px">Have an idea for a course? <a href="#feedback">Tell us what to add</a>.</p>';
-    el.innerHTML = html;
-    el.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function () { state.current = b.dataset.open; save(); location.hash = 'course'; }); });
+    var el = $('v-explore'), all = COURSES.filter(function (c) { return c.section === 'Explore'; });
+    el.innerHTML = '<div class="stack"><h1 class="sm">Courses</h1><div><div class="seg"><a href="#courses">By major</a><a href="#explore" aria-current="page">Beyond your major</a></div></div><p class="lede" style="max-width: 680px">Courses for the curious: wine and coffee, sneakers and F1, AI and negotiation. Same format as every Aldridge course: five short lessons, about 30 minutes, and a certificate when you pass.</p><p class="muted" style="margin: 0">' + all.length + ' courses</p>' +
+      '<div class="search" role="search"><label for="explore-search" class="eyebrow">Find a course</label><input id="explore-search" type="search" placeholder="Search a topic: wine, sneakers, AI, negotiation" autocomplete="off" value="' + esc(exQuery) + '"></div>' +
+      '<div id="explore-list" aria-live="polite"></div></div>';
+    var input = $('explore-search');
+    input.addEventListener('input', function () { exQuery = input.value; renderExploreList(); });
+    renderExploreList();
+  }
+  function renderExploreList() {
+    var list = $('explore-list'), all = COURSES.filter(function (c) { return c.section === 'Explore'; }), shown = {}, html = '';
+    var tokens = norm(exQuery).split(' ').filter(Boolean);
+    if (tokens.length) {
+      var hits = all.filter(function (c) {
+        var words = norm(c.title + ' ' + c.blurb).split(' ');
+        return tokens.every(function (tk) { return words.some(function (w) { return w.indexOf(tk) === 0; }); });
+      });
+      html = '<div class="row" style="margin-top: 24px; justify-content: space-between"><p class="muted" style="margin: 0">' + (hits.length ? hits.length + (hits.length === 1 ? ' course' : ' courses') + ' for “' + esc(exQuery.trim()) + '”' : 'No courses match “' + esc(exQuery.trim()) + '” yet. Try a broader word.') + '</p><button type="button" class="btn ghost" id="explore-clear">Show all</button></div>' +
+        (hits.length ? '<div class="grid3" style="margin-top: 20px">' + hits.map(courseCardHTML).join('') + '</div>' : '');
+    } else {
+      EXPLORE_THEMES.forEach(function (th) {
+        var cs = th[2].map(function (id) { return all.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean);
+        if (!cs.length) return;
+        cs.forEach(function (c) { shown[c.id] = 1; });
+        html += '<div class="block" style="margin-top: 32px"><h2>' + esc(th[0]) + '</h2><p class="muted" style="margin: -4px 0 16px">' + esc(th[1]) + '</p><div class="grid3">' + cs.map(courseCardHTML).join('') + '</div></div>';
+      });
+      var rest = all.filter(function (c) { return !shown[c.id]; });
+      if (rest.length) html += '<div class="block" style="margin-top: 32px"><h2>More to explore</h2><div class="grid3">' + rest.map(courseCardHTML).join('') + '</div></div>';
+      html += '<p class="muted" style="margin-top: 40px">Have an idea for a course? <a href="#feedback">Tell us what to add</a>.</p>';
+    }
+    list.innerHTML = html;
+    var clr = $('explore-clear');
+    if (clr) clr.addEventListener('click', function () { exQuery = ''; $('explore-search').value = ''; renderExploreList(); $('explore-search').focus(); });
+    list.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function () { state.current = b.dataset.open; save(); location.hash = 'course'; }); });
   }
   function renderCourses() {
     var el = $('v-courses'), sections = sectionList();
