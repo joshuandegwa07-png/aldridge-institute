@@ -446,6 +446,7 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
     <p>Anyone with a certificate number or verification link can see the name on the certificate, the course, and the date it was issued. That&rsquo;s what lets employers check it. Only share your certificate number if you want it to be checkable.</p>
     <h2>Advertising and analytics</h2>
     <p>We may use tools from Meta (Facebook and Instagram), TikTok and Google Analytics to measure visits and see which ads lead to sign-ups. These tools can set cookies and collect device and usage information, and those companies handle that information under their own privacy policies. We don&rsquo;t give them your course answers or scores.</p>
+    <p>We also use Microsoft Clarity, together with the Meta and TikTok pixels, to understand how visitors use the site, such as which pages they visit, what they click and how far they scroll. Clarity records anonymised replays of page activity and masks text you type into forms. Microsoft handles that information under its own privacy policy.</p>
     <p>You can limit this tracking in your browser settings or in your Meta, TikTok and Google ad preferences. If your browser sends a Global Privacy Control signal, we don&rsquo;t load these tools at all.</p>
     <h2>Who we share it with</h2>
     <p>We share information only with the services that help us run the site: Supabase (accounts and data storage), Stripe (payments), Web3Forms (contact and feedback forms), GitHub Pages (hosting), Google Fonts, and the advertising and analytics tools above. We may also share information if the law requires it or to protect our rights or our users. We don&rsquo;t sell your personal information for money.</p>
@@ -546,6 +547,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var META_PIXEL_ID = '2039885473366633';    // Meta Events Manager > Data sources > your pixel > Pixel ID (numbers only)
   var TIKTOK_PIXEL_ID = 'DCFK4ERC77UE19KM5OKG';  // TikTok Ads Manager > Tools > Events > Web events > your pixel > Pixel ID
   var GA4_ID = '';           // Google Analytics > Admin > Data streams > Measurement ID (starts with G-)
+  var CLARITY_ID = 'zuazqiltig'; // Microsoft Clarity > your project > Settings > Overview > Project ID (session recordings and heatmaps)
   // Events sent: page views for every section, sign-up (new account confirmed), start (free course started),
   // certificate (passed an assessment) and checkout (sent to Stripe). Visitors with Global Privacy Control on are not tracked.
   var TRACK_OFF = !!navigator.globalPrivacyControl;
@@ -562,6 +564,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID); document.head.appendChild(g);
       window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
       gtag('js', new Date()); gtag('config', GA4_ID, { send_page_view: false });
+    }
+    if (CLARITY_ID) {
+      (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(i); y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CLARITY_ID);
     }
   })();
   var lastView = '';
