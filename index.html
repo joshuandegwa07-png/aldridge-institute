@@ -169,6 +169,19 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 .mcert .rq svg { width: 5cqi; height: 5cqi; opacity: .85 }
 .mcert .blind { width: 10.5cqi; height: auto }
 .mcert .note { background: none; border-radius: 0; padding: 0; margin-top: 2.2cqi; font-family: Inter, sans-serif; font-size: .78cqi; letter-spacing: .04em; color: #8A8276 }
+/* My certificates: a catalog of small cards; each opens the full certificate at #certificate/<id>. */
+.cert-cat { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px }
+.cert-tile { display: flex; flex-direction: column; gap: 14px; padding: 16px; background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 18px; color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s }
+.cert-tile:hover, .cert-tile:focus-visible { border-color: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.08) }
+.cert-tile .thumb { pointer-events: none; border-radius: 6px; overflow: hidden }
+.cert-tile .thumb .mcert { box-shadow: none; border: 1px solid #E7E0D3 }
+.cert-tile b { font-family: var(--display); font-size: 17px; line-height: 1.25 }
+.cert-tile .meta { font-size: 13px; color: var(--muted) }
+.cert-tile .open { margin-top: auto; font-weight: 700; font-size: 14px }
+.cert-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center }
+.btn.li { background: #0A66C2; border-color: #0A66C2; color: #FFFFFF; gap: 10px }
+.btn.li svg { width: 18px; height: 18px; fill: currentColor }
+.cert-back { font-weight: 600; text-decoration: none }
 .certwrap { container-type: inline-size; width: 100%; max-width: 1056px; margin: 0 auto }
 .cert { position: relative; aspect-ratio: 1056 / 816; display: flex; background: #FBF8F1; box-shadow: 0 2px 24px rgba(0,0,0,.18); overflow: hidden; font-family: Inter, 'Segoe UI', system-ui, sans-serif; color: #14213D }
 .cert .side { position: relative; flex: 0 0 27cqi; background: #14213D; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: 4.6cqi 2.6cqi 3.4cqi; overflow: hidden }
@@ -623,9 +636,9 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
       <div class="field" style="flex: 1 1 240px"><label for="verify-id">Certificate number</label><input id="verify-id" autocomplete="off" placeholder="AI-2026-XXXXXX"></div>
       <button class="btn" type="submit">Check</button>
     </form>
-    <div id="verify-out" aria-live="polite"></div>
     <p class="note" id="verify-note">Test build: this page can only find certificates issued in this browser.</p>
   </div>
+  <div id="verify-out" aria-live="polite" style="margin-top: 24px"></div>
 </section>
 
 </main>
@@ -1446,6 +1459,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!isMember()) return '';
     return '<p class="muted">Unlimited membership is active' + (BACKEND ? ' on your account.' : ' in this browser.') + (MANAGE_LINK ? ' <a href="' + esc(MANAGE_LINK) + '">Manage or cancel your subscription</a>.' : '') + '</p>';
   }
+  var certOpen = '';
   function renderCert() {
     var el = $('v-certificate');
     if (!acct.ready) { el.innerHTML = '<p class="muted">Loading\u2026</p>'; return; }
@@ -1458,13 +1472,43 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       el.innerHTML = '<div class="stack" style="max-width: 640px"><h1 class="sm">My certificates</h1>' + memberLine() + '<p class="muted">You have not earned a certificate yet. Finish a course and pass its final assessment to receive one.</p><div><a class="btn" href="#courses">Browse courses</a></div></div>';
       return;
     }
-    var html = '<div class="stack" style="gap: 48px"><h1 class="sm">My certificates</h1>' + memberLine() + '';
-    myCerts().slice().reverse().forEach(function (c) {
-      html += '<div class="stack"><div class="eyebrow">Issued ' + esc(longDate(c.date)) + '</div>' + certMinHTML(c) +
-        '<p>Certificate number <strong style="font-family: var(--display); font-size: 18px; user-select: all">' + esc(c.id) + '</strong> <span class="muted">· add it to your resume or LinkedIn so an employer can confirm it on the Verify page.</span></p></div>';
+    var all = myCerts().slice().reverse();
+    var one = certOpen ? all.filter(function (c) { return String(c.id) === certOpen; })[0] : null;
+    if (one) {
+      var vu = verifyUrl(one.id);
+      el.innerHTML = '<div class="stack" style="gap: 28px"><a class="cert-back" href="#certificate">\u2190 All my certificates</a>' +
+        '<div class="stack" style="gap: 6px"><div class="eyebrow">Issued ' + esc(longDate(one.date)) + '</div><h1 class="sm">' + esc(one.course) + '</h1></div>' +
+        certMinHTML(one) +
+        '<div class="cert-actions"><a class="btn li" href="' + esc(linkedInAddUrl(one)) + '" target="_blank" rel="noopener">' + LI_ICON + 'Add to LinkedIn profile</a>' +
+        '<a class="btn ghost" href="' + esc(linkedInShareUrl(one)) + '" target="_blank" rel="noopener">Share on LinkedIn</a>' +
+        '<button class="btn ghost" type="button" id="cert-copy">Copy verification link</button></div>' +
+        '<p class="muted" style="text-align: center">Certificate number <strong style="font-family: var(--display); color: var(--ink); user-select: all">' + esc(one.id) + '</strong> \u00b7 LinkedIn fills in the course, issue date, ID and verification link for you. Just press Save.</p></div>';
+      $('cert-copy').addEventListener('click', function () {
+        var b = this;
+        (navigator.clipboard ? navigator.clipboard.writeText(vu) : Promise.reject()).then(function () { b.textContent = 'Link copied'; }, function () { prompt('Copy this link', vu); });
+      });
+      return;
+    }
+    var html = '<div class="stack" style="gap: 32px"><div class="stack" style="gap: 8px"><h1 class="sm">My certificates</h1>' + memberLine() +
+      '<p class="muted">' + all.length + ' certificate' + (all.length === 1 ? '' : 's') + ' earned. Open one to view it, add it to LinkedIn or copy its verification link.</p></div><div class="cert-cat">';
+    all.forEach(function (c) {
+      html += '<a class="cert-tile" href="#certificate/' + encodeURIComponent(c.id) + '" aria-label="Open certificate: ' + esc(c.course) + '">' +
+        '<div class="thumb" aria-hidden="true">' + certMinHTML(c) + '</div>' +
+        '<b>' + esc(c.course) + '</b><span class="meta">Issued ' + esc(longDate(c.date)) + ' \u00b7 ' + esc(c.id) + '</span><span class="open">View certificate \u2192</span></a>';
     });
-    el.innerHTML = html + '</div>';
+    el.innerHTML = html + '</div></div>';
   }
+  // LinkedIn "Add to profile": pre-fills Licenses & certifications. Set LINKEDIN_ORG_ID to the numeric company ID
+  // (from the company admin URL linkedin.com/company/<number>/admin) so the Aldridge logo shows; otherwise the name is used.
+  var LINKEDIN_ORG_ID = '';
+  var LI_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg>';
+  function linkedInAddUrl(c) {
+    var d = new Date(c.date);
+    var q = { startTask: 'CERTIFICATION_NAME', name: c.course, issueYear: d.getFullYear(), issueMonth: d.getMonth() + 1, certUrl: verifyUrl(c.id), certId: c.id };
+    if (LINKEDIN_ORG_ID) q.organizationId = LINKEDIN_ORG_ID; else q.organizationName = 'Aldridge Institute';
+    return 'https://www.linkedin.com/profile/add?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&');
+  }
+  function linkedInShareUrl(c) { return 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(verifyUrl(c.id)); }
 
   // ---- Verify ----
   $('verify-form').addEventListener('submit', function (e) { e.preventDefault(); doVerify(); });
@@ -1485,8 +1529,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function showVerify(id, c) {
     var out = $('verify-out');
     out.innerHTML = c
-      ? '<div class="fb ok"><strong>Valid certificate.</strong> ' + esc(c.name) + ' completed ' + esc(c.course) + ' on ' + esc(longDate(c.date)) + ' and passed the final assessment.</div>'
-      : '<div class="fb no"><strong>No certificate found for ' + esc(id) + '.</strong> Check the number and try again.</div>';
+      ? '<div class="stack" style="gap: 28px"><div class="fb ok" style="max-width: 640px"><strong>Valid certificate.</strong> ' + esc(c.name) + ' completed ' + esc(c.course) + ' on ' + esc(longDate(c.date)) + ' and passed the final assessment.</div>' + certMinHTML(c) + '</div>'
+      : '<div class="fb no" style="max-width: 640px"><strong>No certificate found for ' + esc(id) + '.</strong> Check the number and try again.</div>';
   }
 
   // ---- Know Yourself quiz (free) ----
@@ -1733,6 +1777,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function route() {
     var v = (location.hash || '').replace('#', ''), verifyId = '';
     if (v.indexOf('verify-') === 0) { verifyId = v.slice(7); v = 'verify'; }
+    certOpen = ''; if (v.indexOf('certificate/') === 0) { certOpen = decodeURIComponent(v.slice(12)); v = 'certificate'; }
     var jumpList = false;
     if (v.indexOf('major/') === 0) { var ms = majorFromSlug(v.slice(6)); pick = ms || ''; query = ms || decodeURIComponent(v.slice(6)).replace(/-/g, ' '); v = 'courses'; jumpList = true; }
     if (v.indexOf('course/') === 0) { var cid = v.slice(7), cm = COURSES.filter(function (c) { return c.id === cid; })[0]; if (cm) { state.current = cm.id; save(); v = 'course'; } else v = 'courses'; }
