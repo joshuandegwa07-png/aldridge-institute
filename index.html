@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>(function(){var h=(location.hash||'').slice(1);if(/^(major|course)\//.test(h))document.documentElement.className+=' deep';})();</script>
+<style>#pre-land{display:none}.deep #pre-land{display:block;padding:40px 0 24px}.deep #v-home{display:none}#pre-land .pl-bar{height:14px;border-radius:7px;background:linear-gradient(90deg,#eee9dc 25%,#f6f2e8 50%,#eee9dc 75%);background-size:200% 100%;animation:plshim 1.2s infinite linear;margin-top:14px}@keyframes plshim{to{background-position:-200% 0}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Short guided courses for college students and working professionals. Five lessons, a final assessment and a verifiable certificate.">
@@ -288,6 +290,8 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 
 <main class="wrap">
 <div id="flash" hidden style="padding-top: 24px"></div>
+<div id="pre-land" aria-hidden="true"><div class="stack" style="gap: 10px"><div class="eyebrow">Free through Dec 31 &middot; no card needed</div><h1 class="sm" id="pre-land-h">Short courses with a certificate anyone can check</h1><p class="muted">30 minutes each. Loading your courses&hellip;</p><div class="pl-bar" style="width: 90%"></div><div class="pl-bar" style="width: 70%"></div><div class="pl-bar" style="width: 80%"></div></div></div>
+<script>(function(){var m=(location.hash||'').match(/^#major\/([^?]+)/);if(m){var n=decodeURIComponent(m[1]).replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});document.getElementById('pre-land-h').textContent=n+': short courses with a certificate anyone can check';}})();</script>
 
 <section class="view" id="v-home">
   <div class="home-hero">
@@ -1092,6 +1096,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (tokens.length || pick) {
       head = '<div class="row" style="margin-top: 24px; justify-content: space-between"><p class="muted" style="margin: 0">' + (count ? count + (count === 1 ? ' course' : ' courses') + ' for “' + esc(query.trim()) + '”' : 'No courses match “' + esc(query.trim()) + '” yet. Try a broader word, or pick a major above.') + '</p><button type="button" class="btn ghost" id="clear-search">Show all courses</button></div>';
     }
+    if (pick && pick === landingMajor) {
+      head = '<div class="land-strip"><div class="eyebrow">' + (pilot() ? 'Free through Dec 31 \u00b7 no card needed' : '30-minute courses with certificates') + '</div><h1 class="sm">' + esc(pick.replace(': Technical Skills', '')) + ': short courses with a certificate anyone can check</h1><p class="muted" style="margin: 0">30 minutes each. Pick one below and press Start.</p><button type="button" class="linkbtn" id="clear-search">See all majors</button></div>';
+    }
     list.innerHTML = head + html + (tokens.length || pick ? '' : '<p class="muted" style="margin-top: 40px">Not sure which major fits you? <a href="#quiz">Take the free Know Yourself quiz</a>. Don\u2019t see your major or the skill you need? <a href="#feedback">Tell us what to add</a>.</p>');
     var clr = $('clear-search');
     if (clr) clr.addEventListener('click', function () { query = ''; pick = ''; $('course-search').value = ''; syncChips(); renderList(); $('course-search').focus(); });
@@ -1774,12 +1781,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   // ---- Routing ----
   var VIEWS = ['home', 'challenge', 'courses', 'explore', 'course', 'assessment', 'certificate', 'verify', 'refunds', 'privacy', 'terms', 'join', 'contact', 'feedback', 'signin', 'quiz'];
+  var landingMajor = '';
   function route() {
+    document.documentElement.classList.remove('deep');
     var v = (location.hash || '').replace('#', ''), verifyId = '';
     if (v.indexOf('verify-') === 0) { verifyId = v.slice(7); v = 'verify'; }
     certOpen = ''; if (v.indexOf('certificate/') === 0) { certOpen = decodeURIComponent(v.slice(12)); v = 'certificate'; }
     var jumpList = false;
-    if (v.indexOf('major/') === 0) { var ms = majorFromSlug(v.slice(6)); pick = ms || ''; query = ms || decodeURIComponent(v.slice(6)).replace(/-/g, ' '); v = 'courses'; jumpList = true; }
+    if (v.indexOf('major/') === 0) { var ms = majorFromSlug(v.slice(6)); pick = ms || ''; query = ms || decodeURIComponent(v.slice(6)).replace(/-/g, ' '); v = 'courses'; jumpList = true; landingMajor = pick; }
     if (v.indexOf('course/') === 0) { var cid = v.slice(7), cm = COURSES.filter(function (c) { return c.id === cid; })[0]; if (cm) { state.current = cm.id; save(); v = 'course'; } else v = 'courses'; }
     if (VIEWS.indexOf(v) === -1) v = 'home';
     VIEWS.forEach(function (n) { $('v-' + n).hidden = n !== v; });
@@ -1894,6 +1903,11 @@ document.addEventListener('click', function (e) {
 });
 </script>
 <style>
+.land-strip { padding-top: 8px; display: flex; flex-direction: column; gap: 8px }
+.land-strip h1 { font-size: clamp(26px, 6vw, 40px) }
+.land-strip .linkbtn { align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--muted); text-decoration: underline; cursor: pointer }
+</style>
+<style>
 .privacy-note { position: fixed; left: 16px; bottom: 16px; z-index: 1000; max-width: 560px; width: calc(100% - 32px); background: #fff; color: #555; border-radius: 2px; box-shadow: 0 6px 28px rgba(0,0,0,.14); padding: 26px 48px 22px 28px; font-size: 13px; line-height: 1.6; letter-spacing: .01em }
 .privacy-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; font-weight: 600 }
 .privacy-note button { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border: 0; background: none; cursor: pointer; font-size: 22px; line-height: 1; color: var(--ink) }
@@ -1907,7 +1921,8 @@ document.addEventListener('click', function (e) {
 (function () {
   var KEY = 'aldridge_privacy_note_seen', el = document.getElementById('privacy-note');
   try { if (localStorage.getItem(KEY)) return; } catch (e) {}
-  el.hidden = false;
+  var show = function () { if (!localStorage.getItem(KEY)) el.hidden = false; };
+  if (/^#(major|course)\//.test(location.hash)) setTimeout(show, 8000); else show();
   function hide() { el.hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {} }
   document.getElementById('privacy-note-close').addEventListener('click', hide);
   el.querySelector('a').addEventListener('click', hide);
