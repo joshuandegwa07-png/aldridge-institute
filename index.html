@@ -13,13 +13,13 @@
 <meta property="og:site_name" content="Aldridge Institute">
 <meta property="og:url" content="https://aldridgeinstitute.com/">
 <meta property="og:title" content="Aldridge Institute: land the internship with skills you can prove">
-<meta property="og:description" content="30-minute courses for every major, each ending with a certificate anyone can verify. Free through December 31.">
+<meta property="og:description" content="Short guided courses for every major, each ending with a certificate anyone can verify. Free through December 31.">
 <meta property="og:image" content="https://aldridgeinstitute.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aldridge Institute: land the internship with skills you can prove">
-<meta name="twitter:description" content="30-minute courses for every major, each ending with a certificate anyone can verify. Free through December 31.">
+<meta name="twitter:description" content="Short guided courses for every major, each ending with a certificate anyone can verify. Free through December 31.">
 <meta name="twitter:image" content="https://aldridgeinstitute.com/og-image.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
@@ -86,6 +86,8 @@ table { border-collapse: collapse; width: 100%; max-width: 480px; font-variant-n
 caption { text-align: left; font-family: var(--display); font-weight: 600; padding-bottom: 8px }
 td { padding: 5px 0; border-bottom: 1px solid var(--line) } td:last-child { text-align: right; padding-left: 24px }
 tr.t td { font-weight: 600; border-bottom: 2px solid var(--ink) }
+.worked { background: var(--surface); border-left: 4px solid var(--line); border-radius: 12px; padding: 16px 20px } .worked h3 { margin: 0 0 10px } .worked ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; max-width: 65ch }
+.prac { border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; max-width: 70ch } .prac summary { cursor: pointer; padding: 14px 0; font-weight: 500 } .prac summary span { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; text-decoration: underline } .prac[open] summary span { display: none } .prac p { margin: 0; padding: 12px 0 16px; border-top: 1px solid var(--line) }
 ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 65ch }
 .q { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 10px }
 .opts { display: flex; flex-direction: column; gap: 8px }
@@ -269,6 +271,11 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 .seg a { padding: 8px 16px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px }
 .seg a[aria-current="page"] { background: #fff; box-shadow: 0 1px 3px rgba(20,33,61,.15) }
 .freetag { color: var(--good); font-weight: 700 } .was { color: var(--muted); text-decoration: line-through; font-weight: 400 }
+.gate { background: var(--good-bg); border: 1.5px solid var(--good); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px } .gate p { margin: 0 } .gate .muted { font-size: 14px }
+.gate form { display: flex; flex-direction: column; gap: 6px } .gate label { font-weight: 600 } .gate input { flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; background: var(--bg); color: var(--ink) }
+.open-note { margin: 0 } .land-strip .btn { margin: 8px 0 4px }
+@media (max-width: 860px) { .course.visitor .rail { order: 2 } }
+ .row[hidden] { display: none }
 .free-box { background: var(--good-bg); border: 1.5px solid var(--good); border-radius: 16px; padding: 16px 18px; color: var(--ink) } .free-box b { display: block; font-size: 18px; margin-bottom: 4px; color: var(--good) }
 .ch-strip .ch-btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center } .ch-strip .ch-btns a.lk { color: #fff; font-size: 15px }
 .price-line { text-align: center; font-size: 16px; margin: 0 auto; max-width: 640px }
@@ -290,13 +297,13 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 
 <main class="wrap">
 <div id="flash" hidden style="padding-top: 24px"></div>
-<div id="pre-land" aria-hidden="true"><div class="stack" style="gap: 10px"><div class="eyebrow">Free through Dec 31 &middot; no card needed</div><h1 class="sm" id="pre-land-h">Short courses with a certificate anyone can check</h1><p class="muted">30 minutes each. Loading your courses&hellip;</p><div class="pl-bar" style="width: 90%"></div><div class="pl-bar" style="width: 70%"></div><div class="pl-bar" style="width: 80%"></div></div></div>
+<div id="pre-land" aria-hidden="true"><div class="stack" style="gap: 10px"><div class="eyebrow">Free through Dec 31 &middot; no card needed</div><h1 class="sm" id="pre-land-h">Short courses with a certificate anyone can check</h1><p class="muted">Five lessons each. Loading your courses&hellip;</p><div class="pl-bar" style="width: 90%"></div><div class="pl-bar" style="width: 70%"></div><div class="pl-bar" style="width: 80%"></div></div></div>
 <script>(function(){var m=(location.hash||'').match(/^#major\/([^?]+)/);if(m){var n=decodeURIComponent(m[1]).replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});document.getElementById('pre-land-h').textContent=n+': short courses with a certificate anyone can check';}})();</script>
 
 <section class="view" id="v-home">
   <div class="home-hero">
     <h1 id="hero-h">Land the internship with skills you can <span class="hl">prove</span>.</h1>
-    <p class="lede" id="hero-p">30-minute courses in what recruiters ask about, each ending with a certificate and a link anyone can check.</p>
+    <p class="lede" id="hero-p">Short guided courses in what recruiters ask about, each ending with a certificate and a link anyone can check.</p>
     <form id="home-search" class="big-search" role="search"><label for="home-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search courses by major or skill</label><input id="home-q" type="search" placeholder="What is your major?" autocomplete="off"><button class="btn" type="submit">Find courses</button></form>
     <div class="popular" id="popular"></div>
     <p class="muted" style="font-size: 14px; margin: 0">Not sure what fits you? <a href="#quiz">Take the free quiz</a>.</p>
@@ -305,13 +312,13 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 
   <div class="ch-strip">
     <p><b>Every course is free through December 31.</b>Earn 3 certificates to become a Founding Member and keep free Unlimited through May 2027.</p>
-    <div class="ch-btns"><a class="btn sunbtn" href="#signin" id="home-cta">Start free, no card needed</a><a class="lk" href="#challenge">How the challenge works</a></div>
+    <div class="ch-btns"><a class="btn sunbtn" href="#courses" id="home-cta">Start lesson 1 free, no sign-up</a><a class="lk" href="#challenge">How the challenge works</a></div>
   </div>
 
   <div class="block band">
     <div class="grid3">
       <div class="stack" style="gap: 10px"><div class="num">01</div><h3>Pick a course</h3><p class="muted">By major, by skill, or by the question that keeps coming up in interviews.</p></div>
-      <div class="stack" style="gap: 10px"><div class="num">02</div><h3>Learn it in 30 minutes</h3><p class="muted">Five short lessons, each with a worked example and a quick check.</p></div>
+      <div class="stack" style="gap: 10px"><div class="num">02</div><h3>Learn it step by step</h3><p class="muted">Five short lessons, each with a worked example and a quick check.</p></div>
       <div class="stack" style="gap: 10px"><div class="num">03</div><h3>Earn the certificate</h3><p class="muted">Score 8 out of 10. Add it to LinkedIn with a link employers can verify.</p></div>
     </div>
   </div>
@@ -333,7 +340,7 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
   <div class="block band">
     <div class="grid3">
       <div class="stack" style="gap: 10px"><div class="num">01</div><h3>Sign up free</h3><p class="muted">Create an account. Every course in every major is unlocked through December 31.</p></div>
-      <div class="stack" style="gap: 10px"><div class="num">02</div><h3>Earn certificates</h3><p class="muted">Each course takes about 30 minutes. Score 8 out of 10 on the assessment to earn a certificate with its own verification link.</p></div>
+      <div class="stack" style="gap: 10px"><div class="num">02</div><h3>Earn certificates</h3><p class="muted">Each course is five lessons and a final assessment. Score 8 out of 10 on the assessment to earn a certificate with its own verification link.</p></div>
       <div class="stack" style="gap: 10px"><div class="num">03</div><h3>Collect your rewards</h3><p class="muted">Three certificates make you a Founding Member, and every certificate is a raffle entry.</p></div>
     </div>
   </div>
@@ -461,7 +468,7 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
     <header class="pl-head">
       <h1>Privacy Policy</h1>
       <p class="pl-ver">Version: United States</p>
-      <p class="pl-date">Last update: December 16, 2026</p>
+      <p class="pl-date">Last update: December 22, 2026</p>
     </header>
     <p>Protecting the personal information of our students, visitors and customers (&ldquo;you&rdquo; or &ldquo;your&rdquo;) matters to the Aldridge Institute (&ldquo;Aldridge,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo; or &ldquo;our&rdquo;). This policy explains how we collect, use, share, keep and otherwise handle your personal information when you use aldridgeinstitute.com (the &ldquo;Website&rdquo;), take our courses, earn certificates or contact us.</p>
     <p>This policy is not a contract and does not create legal rights or obligations beyond those provided by law. It describes our practices where we decide why and how your personal information is used.</p>
@@ -485,7 +492,7 @@ ul.tasks { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
     <div class="pl-table-wrap"><table class="pl-table">
       <thead><tr><th>Category</th><th>Examples</th></tr></thead>
       <tbody>
-        <tr><td>Account information</td><td>Your email address, which you use to sign in with a one-time code.</td></tr>
+        <tr><td>Account information</td><td>Your email address, which you use to sign in with a one-time code, and the ad or link that brought you here before you signed up, if any.</td></tr>
         <tr><td>Course and certificate information</td><td>The name you enter for your certificate, lesson progress, assessment answers and scores, and the certificates you earn.</td></tr>
         <tr><td>Purchase information</td><td>Your name, email, what you bought, membership status and whether a payment went through. Payments are handled by Stripe, and we never see or store your full card number.</td></tr>
         <tr><td>Messages and feedback</td><td>Anything you send through our contact or feedback forms, including your name and email if you give them.</td></tr>
@@ -741,6 +748,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var state = { name: '', paid: {}, member: null, pending: null, current: COURSES[0].id, prog: {}, certs: [] };
   try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) { for (var k in saved) state[k] = saved[k]; } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  // Keep the ad tags from the first visit (for 30 days) until an account is created.
+  (function keepSource() {
+    if (TRACK_OFF) { state.src = null; return; }
+    if (state.src && Date.now() - state.src.at < 30 * 864e5) return;
+    var q = new URLSearchParams(location.search), src = { source: q.get('utm_source'), campaign: q.get('utm_campaign'), content: q.get('utm_content'), at: Date.now() };
+    state.src = src.source || src.campaign || src.content ? src : null; save();
+  })();
+  function saveSource() {
+    var s = state.src; if (!s || TRACK_OFF) return;
+    sb.rpc('save_signup_source', { source: s.source, campaign: s.campaign, content: s.content, visited: new Date(s.at).toISOString() }).then(function (r) {
+      if (!r.error) { state.src = null; save(); }
+    }).catch(function () {});
+  }
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function course() { return COURSES.filter(function (c) { return c.id === state.current; })[0] || COURSES[0]; }
@@ -751,6 +771,37 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function prog(id) { if (!state.prog[id]) state.prog[id] = { done: [], lesson: 0, picks: {}, exam: {}, graded: null }; return state.prog[id]; }
   function allDone(C) { var P = prog(C.id); return C.lessons.every(function (_, i) { return P.done[i]; }); }
+  // ---- Lesson progress, saved to the account. The browser copy stays as a backup if the server can't be reached. ----
+  var onServer = {};  // what the server has for this student: course id -> finished lesson numbers
+  function doneList(P) { var out = []; (P.done || []).forEach(function (d, i) { if (d) out.push(i); }); return out; }
+  function pushProgress(id) {
+    if (!BACKEND || !acct.user || !state.prog[id]) return;
+    var P = state.prog[id], done = doneList(P), uid = acct.user.id;
+    if (!done.length) return;
+    sb.rpc('save_progress', { cid: id, done_lessons: done, at_lesson: P.lesson || 0 }).then(function (r) {
+      if (!r.error && acct.user && acct.user.id === uid) onServer[id] = done.concat(onServer[id] || []);
+    }).catch(function () {});
+  }
+  function unsaved() {
+    return Object.keys(state.prog).filter(function (id) {
+      return doneList(state.prog[id]).some(function (i) { return (onServer[id] || []).indexOf(i) < 0; });
+    });
+  }
+  // Someone else signing in on a shared browser must not inherit the last student's progress.
+  function claimBrowser() {
+    if (state.owner && state.owner !== acct.user.id) { state.prog = {}; state.name = ''; }
+    state.owner = acct.user.id; save();
+  }
+  function mergeProgress(rows) {
+    onServer = {};
+    rows.forEach(function (r) {
+      var P = prog(r.course_id), had = doneList(P).length;
+      onServer[r.course_id] = r.done;
+      r.done.forEach(function (i) { P.done[i] = true; });
+      if (r.done.length > had) P.lesson = r.lesson;
+    });
+    save(); unsaved().forEach(pushProgress);
+  }
   // ---- Accounts (Supabase). Without it, the site runs in test mode inside this browser. ----
   var sb = null;
   try { if (SB_URL && SB_KEY && window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'aldridge-auth' } }); } catch (e) { sb = null; }
@@ -764,12 +815,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function certRow(r) { return { id: r.id, courseId: r.course_id, name: r.name, course: r.course_title, date: r.issued_at }; }
   function loadAccount(cb) {
     if (!BACKEND || !acct.user) { acct.ent = {}; acct.certs = []; if (cb) cb(); return; }
+    claimBrowser();
+    var uid = acct.user.id;
     Promise.all([
       sb.from('entitlements').select('course_id').eq('active', true),
-      sb.from('certificates').select('id, course_id, course_title, name, issued_at').order('issued_at')
+      sb.from('certificates').select('id, course_id, course_title, name, issued_at').order('issued_at'),
+      sb.from('lesson_progress').select('course_id, done, lesson')
     ]).then(function (res) {
+      if (!acct.user || acct.user.id !== uid) return;
       var e = {}; ((res[0] && res[0].data) || []).forEach(function (r) { e[r.course_id] = true; });
       acct.ent = e; acct.certs = ((res[1] && res[1].data) || []).map(certRow);
+      if (!state.name && acct.certs.length) state.name = acct.certs[acct.certs.length - 1].name;
+      if (res[2] && res[2].data) mergeProgress(res[2].data);
     }).catch(function () {}).then(function () { if (cb) cb(); });
   }
   function ensureContent(C) {
@@ -779,11 +836,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       sb.from('course_content').select('lessons, exam').eq('id', C.id).maybeSingle().then(function (r) {
         if (r && r.data) { C.lessons = r.data.lessons; C.exam = r.data.exam; C.full = true; } else C.loadErr = true;
       }).catch(function () { C.loadErr = true; }).then(function () {
-        C.loading = false; var v = (location.hash || '').replace('#', '');
+        C.loading = false; var v = (location.hash || '').replace('#', '').split('/')[0];
         if (state.current === C.id && (v === 'course' || v === 'assessment')) route();
       });
     }
     return false;
+  }
+  // Visitors see the short lesson 1 built into the page, then the full one as soon as it arrives.
+  function loadFirstLesson(C) {
+    if (!BACKEND || C.first) return;
+    C.first = true;
+    sb.rpc('first_lesson', { cid: C.id }).then(function (r) {
+      if (r.error || !r.data || C.full) return;
+      C.lessons[0] = r.data;
+      if (state.current === C.id && location.hash.indexOf('#course') === 0 && !$('v-course').hidden && !$('gate')) renderCourse();
+    }).catch(function () {});
   }
   function waitHTML(C) {
     return '<div class="stack" style="max-width: 640px"><h1 class="sm">' + esc(C.title) + '</h1>' + (C.loadErr
@@ -1011,7 +1078,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function courseCardHTML(c) {
         var P = prog(c.id), n = c.lessons.filter(function (_, i) { return P.done[i]; }).length, got = certFor(c.id), open = hasAccess(c.id);
         var status = c.track && n === c.lessons.length ? '<span class="pill ok">Track complete</span>' : got ? '<span class="pill ok">Certificate earned</span>' : (n ? '<span class="pill">' + n + ' of ' + c.lessons.length + ' lessons done</span>' : '<span class="pill' + (isUlt(c) ? ' ult' : '') + '">' + esc(c.level) + '</span>');
-        return '<div class="card' + (c.track ? ' track' : '') + '"><div class="cband" style="background: ' + (c.track ? 'var(--ink); color: #fff' : tintFor(c.section)) + '">' + (c.track ? '' : ART.mini(c)) + '<span>' + (c.track ? 'Internship Track · ' : '') + esc(c.section) + '</span></div>' + status + '<h3>' + esc(c.title) + '</h3><p class="muted grow">' + esc(c.blurb) + '</p><div class="row" style="justify-content: space-between"><span class="muted">' + (c.track ? 'Industry guide · ' : isUlt(c) ? 'About 1 hour · ' : '30 min · ') + (open ? 'Unlocked' : pilot() ? '<span class="was">$10</span> <span class="freetag">Free</span>' : '$10') + '</span><button class="btn" type="button" data-open="' + c.id + '">' + (got ? 'Review' : (n ? 'Continue' : 'Start')) + '</button></div></div>';
+        return '<div class="card' + (c.track ? ' track' : '') + '"><div class="cband" style="background: ' + (c.track ? 'var(--ink); color: #fff' : tintFor(c.section)) + '">' + (c.track ? '' : ART.mini(c)) + '<span>' + (c.track ? 'Internship Track · ' : '') + esc(c.section) + '</span></div>' + status + '<h3>' + esc(c.title) + '</h3><p class="muted grow">' + esc(c.blurb) + '</p><div class="row" style="justify-content: space-between"><span class="muted">' + (c.track ? 'Industry guide · ' : isUlt(c) ? '10 lessons · ' : '5 lessons · ') + (open ? 'Unlocked' : pilot() ? '<span class="was">$10</span> <span class="freetag">Free</span>' : '$10') + '</span><button class="btn" type="button" data-open="' + c.id + '">' + (got ? 'Review' : (n ? 'Continue' : 'Start')) + '</button></div></div>';
   }
   var EXPLORE_THEMES = [
     ['Taste and style', 'The good life, explained.', ['wine-spirits', 'coffee-business', 'watches-luxury', 'suits-style', 'business-etiquette', 'sneaker-business', 'art-collecting', 'photography-content']],
@@ -1022,7 +1089,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var exQuery = '';
   function renderExplore() {
     var el = $('v-explore'), all = COURSES.filter(function (c) { return c.section === 'Explore'; });
-    el.innerHTML = '<div class="stack"><h1 class="sm">Courses</h1><div><div class="seg"><a href="#courses">By major</a><a href="#explore" aria-current="page">Beyond your major</a></div></div><p class="lede" style="max-width: 680px">Courses for the curious: wine and coffee, sneakers and F1, AI and negotiation. Same format as every Aldridge course: five short lessons, about 30 minutes, and a certificate when you pass.</p><p class="muted" style="margin: 0">' + all.length + ' courses</p>' +
+    el.innerHTML = '<div class="stack"><h1 class="sm">Courses</h1><div><div class="seg"><a href="#courses">By major</a><a href="#explore" aria-current="page">Beyond your major</a></div></div><p class="lede" style="max-width: 680px">Courses for the curious: wine and coffee, sneakers and F1, AI and negotiation. Same format as every Aldridge course: five short lessons and a certificate when you pass.</p><p class="muted" style="margin: 0">' + all.length + ' courses</p>' +
       '<div class="search" role="search"><label for="explore-search" class="eyebrow">Find a course</label><input id="explore-search" type="search" placeholder="Search a topic: wine, sneakers, AI, negotiation" autocomplete="off" value="' + esc(exQuery) + '"></div>' +
       '<div id="explore-list" aria-live="polite"></div></div>';
     var input = $('explore-search');
@@ -1057,7 +1124,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function renderCourses() {
     var el = $('v-courses'), sections = sectionList();
-    el.innerHTML = '<div class="stack"><h1 class="sm">Courses</h1><div><div class="seg"><a href="#courses" aria-current="page">By major</a><a href="#explore">Beyond your major</a></div></div><p class="muted" style="max-width: 900px">' + nCourses() + ' courses across ' + sections.filter(function (x) { return x !== 'Explore'; }).length + ' majors. Each is five lessons and a ten-question assessment, about 30 minutes in all. Ultimate courses go further: ten lessons, about an hour, a 20-question final and a Mastery certificate. Internship Tracks show you where to take those skills. ' + (pilot() ? '<b>Every course is free through December 31.</b> After that, $10 each, or $10 a month for everything.' : '$10 each, or $10 a month for everything.') + '</p>' +
+    el.innerHTML = '<div class="stack"><h1 class="sm">Courses</h1><div><div class="seg"><a href="#courses" aria-current="page">By major</a><a href="#explore">Beyond your major</a></div></div><p class="muted" style="max-width: 900px">' + nCourses() + ' courses across ' + sections.filter(function (x) { return x !== 'Explore'; }).length + ' majors. Each is five lessons and a ten-question assessment. Ultimate courses go further: ten lessons, a 20-question final and a Mastery certificate. Internship Tracks show you where to take those skills. ' + (pilot() ? '<b>Every course is free through December 31.</b> After that, $10 each, or $10 a month for everything.' : '$10 each, or $10 a month for everything.') + '</p>' +
       '<div class="search" role="search"><label for="course-search" class="eyebrow">Find your major</label><input id="course-search" type="search" placeholder="Search a major or skill: nursing, finance, film, Python" autocomplete="off" value="' + esc(query) + '"></div>' +
       '<div class="chips">' + sections.map(function (s) { return '<button type="button" class="chip" data-major="' + esc(s) + '" aria-pressed="' + (pick === s) + '">' + esc(s) + '</button>'; }).join('') + '</div>' +
       '<div id="course-list" aria-live="polite"></div></div>';
@@ -1097,7 +1164,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       head = '<div class="row" style="margin-top: 24px; justify-content: space-between"><p class="muted" style="margin: 0">' + (count ? count + (count === 1 ? ' course' : ' courses') + ' for “' + esc(query.trim()) + '”' : 'No courses match “' + esc(query.trim()) + '” yet. Try a broader word, or pick a major above.') + '</p><button type="button" class="btn ghost" id="clear-search">Show all courses</button></div>';
     }
     if (pick && pick === landingMajor) {
-      head = '<div class="land-strip"><div class="eyebrow">' + (pilot() ? 'Free through Dec 31 \u00b7 no card needed' : '30-minute courses with certificates') + '</div><h1 class="sm">' + esc(pick.replace(': Technical Skills', '')) + ': short courses with a certificate anyone can check</h1><p class="muted" style="margin: 0">30 minutes each. Pick one below and press Start.</p><button type="button" class="linkbtn" id="clear-search">See all majors</button></div>';
+      var first = COURSES.filter(function (c) { return c.section === pick && !c.track && !isUlt(c); })[0];
+      head = '<div class="land-strip"><div class="eyebrow">' + (pilot() ? 'Free through Dec 31 \u00b7 no card needed' : 'Short courses with certificates') + '</div><h1 class="sm">' + esc(pick.replace(': Technical Skills', '')) + ': short courses with a certificate anyone can check</h1>' + (first ? '<div><button type="button" class="btn" data-open="' + first.id + '">Start lesson 1 now</button></div><p class="muted" style="margin: 0">' + esc(first.title) + '. No sign-up needed for lesson 1. Or pick another course below.</p>' : '<p class="muted" style="margin: 0">Pick one below. Lesson 1 is open, no sign-up needed.</p>') + '<button type="button" class="linkbtn" id="clear-search">See all majors</button></div>';
     }
     list.innerHTML = head + html + (tokens.length || pick ? '' : '<p class="muted" style="margin-top: 40px">Not sure which major fits you? <a href="#quiz">Take the free Know Yourself quiz</a>. Don\u2019t see your major or the skill you need? <a href="#feedback">Tell us what to add</a>.</p>');
     var clr = $('clear-search');
@@ -1191,37 +1259,34 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (v.type === 'stat') return '<div class="vis vstat"><div class="big">' + esc(v.big) + '</div><div><p>' + esc(v.text) + '</p><small>' + esc(v.src) + '</small></div></div>';
     return '';
   }
+  // Optional deeper material on a lesson: x = { m: paragraphs, ex: [title, steps], mis: [[mistake, fix]], pr: [[question, answer]] }
+  function lessonMins(L) {
+    var w = 0; (function count(v) { if (typeof v === 'string') w += v.split(/\s+/).length; else if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { count(v[k]); }); })([L.p, L.tb, L.todo, L.ck, L.x]);
+    // 200 words a minute, plus a minute to work out each practice question.
+    return Math.max(1, Math.round(w / 200 + (L.x && L.x.pr ? L.x.pr.length : 0)));
+  }
   function lessonBodyHTML(L) {
+    var x = L.x || {};
     var rows = L.tb[1].map(function (r) { return '<tr' + (r[2] ? ' class="t"' : '') + '><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
     var ps = L.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }), cut = L.vis ? Math.min(ps.length, 3) : ps.length;
     return ps.slice(0, cut).join('') + visHTML(L.vis) + ps.slice(cut).join('') +
       '<div class="tablebox"><table><caption>' + esc(L.tb[0]) + '</caption><tbody>' + rows + '</tbody></table></div>' +
-      '<h3>Do this now</h3><ul class="tasks">' + L.todo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      (x.m && x.m.length ? '<h3>Go deeper</h3>' + x.m.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') : '') +
+      (x.ex ? '<div class="worked"><h3>' + esc(x.ex[0]) + '</h3><ol>' + x.ex[1].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></div>' : '') +
+      (x.mis && x.mis.length ? '<h3>Common mistakes</h3><ul class="tasks">' + x.mis.map(function (m) { return '<li><b>' + esc(m[0]) + '</b> ' + esc(m[1]) + '</li>'; }).join('') + '</ul>' : '') +
+      '<h3>Do this now</h3><ul class="tasks">' + L.todo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      (x.pr && x.pr.length ? '<h3>Practice</h3><p class="muted">Work each one out first, then open the answer.</p>' + x.pr.map(function (q) { return '<details class="prac"><summary>' + esc(q[0]) + '<span>Show answer</span></summary><p>' + esc(q[1]) + '</p></details>'; }).join('') : '');
   }
+  var gateFor = '', payFor = '';  // course whose sign-up box or plans were opened before lesson 1 was finished
   function renderCourse() {
     var el = $('v-course'), C = course(), P = prog(C.id);
-    var head = '<div class="chead" style="background: ' + (C.track ? '#EFE9DA' : tintFor(C.section)) + '">' + ART.banner(C.section, C) + '</div><div class="eyebrow">' + esc(C.section) + (C.track ? ' · Internship Track · 5 lessons · no certificate' : isUlt(C) ? ' · Ultimate course · about 1 hour · ' + C.lessons.length + ' lessons and a 20-question final · Mastery certificate' : ' · 30 minutes · 5 lessons and a final assessment') + '</div><h1 class="sm">' + esc(C.title) + '</h1><p class="muted">' + esc(C.blurb) + '</p>';
+    var head = '<div class="chead" style="background: ' + (C.track ? '#EFE9DA' : tintFor(C.section)) + '">' + ART.banner(C.section, C) + '</div><div class="eyebrow">' + esc(C.section) + (C.track ? ' · Internship Track · 5 lessons · no certificate' : isUlt(C) ? ' · Ultimate course · ' + C.lessons.length + ' lessons and a 20-question final · Mastery certificate' : ' · 5 lessons and a final assessment') + '</div><h1 class="sm">' + esc(C.title) + '</h1><p class="muted">' + esc(C.blurb) + '</p>';
     var nameField = '<div class="field"><label for="enroll-name">Full name, as it should appear on your certificate</label><input id="enroll-name" autocomplete="name" required maxlength="60" value="' + esc(state.name) + '"></div>';
     if (!acct.ready) { el.innerHTML = waitHTML(C); return; }
-    if (!hasAccess(C.id) && BACKEND && !signedIn() && pilot()) {
-      var F0 = C.lessons[0];
-      var fpreview = F0 && F0.p ? '<details class="preview"><summary>Read lesson 1 now: ' + esc(F0.t) + '</summary><article class="lesson" style="border: 0; background: none; padding: 0 0 12px; box-shadow: none">' + lessonBodyHTML(F0) + '</article></details>' : '';
-      el.innerHTML = '<div class="stack" style="max-width: 680px">' + head +
-        '<div class="free-box"><b>Free through December 31</b>' + (C.track ? 'The full track, free. No card needed.' : 'The full course and its certificate, free. No card needed.') + '</div>' +
-        '<form id="enroll" class="stack">' + nameField +
-        '<div class="row"><button class="btn" type="submit">Start free</button><a class="btn ghost" href="#courses">All courses</a></div></form>' +
-        '<p class="muted" style="font-size: 14px">Next, enter your email and we\u2019ll send you a 6-digit code. Your progress and certificates are saved to your account. After December 31, courses are $10 each or $10 a month for everything.</p>' + fpreview + '</div>';
-      $('enroll').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var n = $('enroll-name').value.trim(); if (!n) return;
-        state.name = n; save(); track('start', { content_name: C.title });
-        goSignIn('course');
-      });
-      return;
-    }
-    if (!hasAccess(C.id)) {
-      var live = PAY_COURSE && PAY_MONTHLY, L0 = C.lessons[0];
-      var preview = L0 && L0.p ? '<details class="preview"><summary>Read lesson 1 free: ' + esc(L0.t) + '</summary><article class="lesson" style="border: 0; background: none; padding: 0 0 12px; box-shadow: none">' + lessonBodyHTML(L0) + '</article></details>' : '';
+    // Without access, lesson 1 is open. The rest needs an email (free pilot) or a plan.
+    var open = hasAccess(C.id), freeSignup = !open && BACKEND && !signedIn() && pilot();
+    if (!open && !freeSignup && (payFor === C.id || doneList(P).length > 1)) {
+      var live = PAY_COURSE && PAY_MONTHLY;
       el.innerHTML = '<div class="stack" style="max-width: 680px">' + head +
         '<form id="enroll" class="stack">' + nameField +
         '<fieldset class="plans"><legend>Choose how to pay</legend>' +
@@ -1232,7 +1297,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         '<label class="agree"><input type="checkbox" id="agree" required><span>I understand my access starts right away and purchases are non-refundable, as set out in the <a href="#refunds" target="_blank">refund policy</a>.</span></label>' +
         '<div class="row"><button class="btn" type="submit">' + (BACKEND && !signedIn() ? 'Sign in to continue' : (live ? 'Continue to payment' : 'Unlock (test mode)')) + '</button><a class="btn ghost" href="#courses">All courses</a></div></form>' +
         (BACKEND && !signedIn() ? '<p class="muted" style="font-size: 14px">You\u2019ll sign in with your email first, so your course and certificate are saved to your account and work on any device.</p>' : '') +
-        (live ? '<p class="muted" style="font-size: 14px">Payment is handled securely by Stripe. Aldridge Institute never sees your card details.</p>' : '<p class="note">Test build: payment is not connected yet, so courses unlock without charging.</p>') + preview + '</div>';
+        (live ? '<p class="muted" style="font-size: 14px">Payment is handled securely by Stripe. Aldridge Institute never sees your card details.</p>' : '<p class="note">Test build: payment is not connected yet, so courses unlock without charging.</p>') + '</div>';
       $('enroll').addEventListener('submit', function (e) {
         e.preventDefault();
         var n = $('enroll-name').value.trim(); if (!n) return;
@@ -1243,18 +1308,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       });
       return;
     }
-    if (!state.name) {
-      el.innerHTML = '<div class="stack" style="max-width: 640px">' + head + '<form id="enroll" class="stack">' + nameField + '<div class="row"><button class="btn" type="submit">Start the course</button></div></form></div>';
-      $('enroll').addEventListener('submit', function (e) { e.preventDefault(); var n = $('enroll-name').value.trim(); if (!n) return; state.name = n; save(); renderCourse(); });
-      return;
-    }
-    if (!ensureContent(C)) { el.innerHTML = waitHTML(C); return; }
-    var i = Math.min(P.lesson || 0, C.lessons.length - 1), L = C.lessons[i], ready = allDone(C);
+    if (open && !ensureContent(C)) { el.innerHTML = waitHTML(C); return; }
+    if (!open) loadFirstLesson(C);
+    var i = open ? Math.min(P.lesson || 0, C.lessons.length - 1) : 0, L = C.lessons[i], ready = allDone(C);
     var doneCount = C.lessons.filter(function (_, k) { return P.done[k]; }).length;
     var rail = C.lessons.map(function (x, k) {
-      return '<button type="button" data-go="' + k + '" class="' + (P.done[k] ? 'done' : '') + '"' + (k === i ? ' aria-current="step"' : '') + '><span class="dot">' + (k + 1) + '</span><span>' + esc(x.t) + '<small>' + (isUlt(C) ? '6 min' : '5 min') + (P.done[k] ? ' · Complete' : '') + '</small></span></button>';
-    }).join('') + (C.track ? '' : '<button type="button" id="to-exam"' + (ready ? '' : ' disabled') + '><span class="dot">' + (C.lessons.length + 1) + '</span><span>Final assessment<small>' + C.exam.length + ' questions · pass mark ' + passMark(C) + '</small></span></button>');
-    var pick = P.picks[i], answered = pick != null, right = pick === L.ck[2];
+      return '<button type="button" data-go="' + k + '" class="' + (P.done[k] ? 'done' : '') + '"' + (k === i ? ' aria-current="step"' : '') + '><span class="dot">' + (k + 1) + '</span><span>' + esc(x.t) + '<small>' + (open || k === 0 ? lessonMins(x) + ' min' : freeSignup ? 'Free with your email' : 'Locked') + (P.done[k] ? ' · Complete' : '') + '</small></span></button>';
+    }).join('') + (C.track ? '' : '<button type="button" id="to-exam"' + (open && ready ? '' : ' disabled') + '><span class="dot">' + (C.lessons.length + 1) + '</span><span>Final assessment<small>' + (C.exam ? C.exam.length : isUlt(C) ? 20 : 10) + ' questions · pass mark ' + passMark(C) + '</small></span></button>');
+    var pick = P.picks[i] == null && P.done[i] ? L.ck[2] : P.picks[i], answered = pick != null, right = pick === L.ck[2];
     if (!P.ckOrder) P.ckOrder = {};
     if (!P.ckOrder[i] || P.ckOrder[i].length !== L.ck[1].length) {
       var ord = L.ck[1].map(function (_, k) { return k; });
@@ -1265,23 +1326,44 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var o = L.ck[1][k];
       return '<button type="button" data-pick="' + k + '" class="' + (answered && k === pick ? (right ? 'right' : 'wrong') : '') + '">' + esc(o) + '</button>';
     }).join('');
+    var gate = '';
+    if (!open && (P.done[0] || gateFor === C.id)) {
+      gate = '<div class="gate" id="gate"><h3>' + (P.done[0] ? 'Lesson 1 done. Keep going' + (freeSignup ? ' free.' : '.') : freeSignup ? 'The rest is free with your email.' : 'Unlock the rest of this course.') + '</h3>' + (freeSignup
+        ? '<p>We\u2019ll email you a 6-digit code. It opens every lesson and saves your progress' + (C.track ? '' : ' and certificate') + ' to your account. No card needed.</p>' +
+          '<form id="gate-form"><label for="gate-email">Email address</label><div class="row"><input id="gate-email" type="email" autocomplete="email" required><button class="btn" type="submit">Email me a code</button></div><div id="gate-msg" aria-live="polite"></div></form>' +
+          '<p class="muted">Free through December 31. After that, courses are $10 each or $10 a month for everything.</p>'
+        : '<p>$10 for this ' + (C.track ? 'track' : 'course and its certificate') + ', or $10 a month for every course.</p><div class="row"><button class="btn" type="button" id="gate-pay">See plans</button></div>') + '</div>';
+    }
+    function openGate() { gateFor = C.id; renderCourse(); $('gate').scrollIntoView({ block: 'center' }); if ($('gate-email')) $('gate-email').focus({ preventScroll: true }); }
     el.innerHTML = '<div class="stack"><div class="eyebrow">' + esc(C.section) + ' · Lesson ' + (i + 1) + ' of ' + C.lessons.length + '</div><h1 class="sm">' + esc(C.title) + '</h1>' +
+      (open ? '' : '<p class="open-note"><b>Lesson 1 is open. No sign-up needed.</b>' + (signedIn() ? '' : ' Already have an account? <button type="button" class="linkbtn" id="have-acct">Sign in</button>') + '</p>') +
       '<div class="row"><div class="bar"><i style="width:' + Math.round(doneCount / C.lessons.length * 100) + '%"></i></div><span class="muted">' + doneCount + ' of ' + C.lessons.length + ' lessons complete</span></div>' +
-      '<div class="course"><nav class="rail" aria-label="Lessons">' + rail + '</nav><article class="lesson"><h2>' + esc(L.t) + '</h2>' +
+      '<div class="course' + (open ? '' : ' visitor') + '"><nav class="rail" aria-label="Lessons">' + rail + '</nav><article class="lesson"><h2>' + esc(L.t) + '</h2>' +
       lessonBodyHTML(L) +
       '<div class="q"><h3>Check your understanding</h3><p>' + esc(L.ck[0]) + '</p><div class="opts">' + opts + '</div>' +
-      (answered ? '<div class="fb ' + (right ? 'ok' : 'no') + '">' + (right ? 'Correct. ' + esc(L.ck[3]) : 'Not quite. Read the lesson again and try another answer.') + '</div>' : '') + '</div>' +
-      '<div class="row" style="justify-content: space-between"><button class="btn ghost" type="button" id="prev"' + (i === 0 ? ' disabled' : '') + '>Back</button>' +
+      (answered ? '<div class="fb ' + (right ? 'ok' : 'no') + '">' + (right ? 'Correct. ' + esc(L.ck[3]) : 'Not quite. Read the lesson again and try another answer.') + '</div>' : '') + '</div>' + gate +
+      '<div class="row" style="justify-content: space-between"' + (gate ? ' hidden' : '') + '><button class="btn ghost" type="button" id="prev"' + (i === 0 ? ' disabled' : '') + '>Back</button>' +
       (i < C.lessons.length - 1 ? '<button class="btn" type="button" id="next"' + (P.done[i] ? '' : ' disabled') + '>Next lesson</button>' : (C.track ? '' : '<a class="btn" href="#assessment"' + (ready ? '' : ' aria-disabled="true" style="opacity:.45;pointer-events:none"') + '>Go to the final assessment</a>')) +
       '</div>' + (C.track && ready ? '<div class="fb ok" style="margin-top: 20px"><strong>Track complete.</strong> You know the map, the targets, the cities and the timeline. Next, earn the certificates that back it up. <a href="#courses" id="track-more">See the ' + esc(C.section) + ' courses</a>.</div>' : '') + '</article></div></div>';
-    el.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { P.lesson = +b.dataset.go; save(); renderCourse(); }); });
+    el.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { if (!open && +b.dataset.go > 0) { openGate(); return; } P.lesson = +b.dataset.go; save(); renderCourse(); }); });
     el.querySelectorAll('[data-pick]').forEach(function (b) { b.addEventListener('click', function () {
-      var k = +b.dataset.pick; P.picks[i] = k; if (k === L.ck[2]) P.done[i] = true; save(); renderCourse();
+      var k = +b.dataset.pick;
+      if (!doneList(P).length && !Object.keys(P.picks).length) track('start', { content_name: C.title });
+      P.picks[i] = k; if (k === L.ck[2] && !P.done[i]) { P.done[i] = true; pushProgress(C.id); } save(); renderCourse();
     }); });
+    if ($('have-acct')) $('have-acct').addEventListener('click', function () { goSignIn('course'); });
+    if ($('gate-pay')) $('gate-pay').addEventListener('click', function () { payFor = C.id; renderCourse(); window.scrollTo(0, 0); });
+    if ($('gate-form')) $('gate-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendCode($('gate-email').value, $('gate-msg'), e.target.querySelector('button'), function () {
+        if (P.done[0] && !P.lesson) P.lesson = 1;
+        goSignIn('course');
+      });
+    });
     if ($('to-exam')) $('to-exam').addEventListener('click', function () { location.hash = 'assessment'; });
     $('prev').addEventListener('click', function () { P.lesson = i - 1; save(); renderCourse(); });
     if ($('track-more')) $('track-more').addEventListener('click', function (e) { e.preventDefault(); goMajor(C.section); });
-    if ($('next')) $('next').addEventListener('click', function () { P.lesson = i + 1; save(); renderCourse(); window.scrollTo(0, 0); });
+    if ($('next')) $('next').addEventListener('click', function () { P.lesson = i + 1; save(); pushProgress(C.id); renderCourse(); window.scrollTo(0, 0); });
   }
 
   // ---- Assessment ----
@@ -1326,9 +1408,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     }
     el.innerHTML = '<div class="stack exam" style="max-width: 760px"><div class="eyebrow">' + esc(C.title) + '</div><h1 class="sm">Final assessment</h1>' +
       '<p class="muted">' + (N === 10 ? 'Ten' : N) + ' questions. Score ' + passMark(C) + ' or more to earn your ' + (isUlt(C) ? 'Mastery certificate' : 'certificate') + '.' + (isUlt(C) ? ' This is the hardest assessment for this major, so take your time.' : '') + '</p>' + qs +
-      (g ? result : '<div class="row"><button class="btn" type="button" id="submit-exam"' + (answeredAll ? '' : ' disabled') + '>Submit answers</button><span class="muted">' + Object.keys(P.exam).length + ' of ' + N + ' answered</span></div><div id="exam-err" aria-live="polite"></div>') + '</div>';
+      (g ? result : '<div class="field"><label for="exam-name">Full name, as it should appear on your certificate</label><input id="exam-name" autocomplete="name" maxlength="60" value="' + esc(state.name) + '"></div><div class="row"><button class="btn" type="button" id="submit-exam"' + (answeredAll ? '' : ' disabled') + '>Submit answers</button><span class="muted">' + Object.keys(P.exam).length + ' of ' + N + ' answered</span></div><div id="exam-err" aria-live="polite"></div>') + '</div>';
     el.querySelectorAll('[data-q]').forEach(function (b) { b.addEventListener('click', function () { P.exam[+b.dataset.q] = +b.dataset.k; save(); renderExam(); }); });
+    if ($('exam-name')) $('exam-name').addEventListener('input', function () { state.name = this.value.trim(); save(); $('exam-err').innerHTML = ''; });
     if ($('submit-exam')) $('submit-exam').addEventListener('click', function () {
+      if (!state.name) { $('exam-err').innerHTML = '<div class="fb no">Enter your full name for the certificate.</div>'; $('exam-name').focus(); return; }
       if (BACKEND) {
         var btn = $('submit-exam'); btn.disabled = true; btn.textContent = 'Grading\u2026';
         var picks = C.exam.map(function (_, n) { return P.exam[n]; });
@@ -1707,6 +1791,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var to = state.after || 'courses'; state.after = null; save();
     flash = 'You\u2019re signed in.'; if (location.hash === '#' + to) route(); else location.hash = to;
   }
+  function sendCode(email, out, b, next) {
+    var em = email.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { out.innerHTML = '<div class="fb no">Enter a valid email address.</div>'; return; }
+    b.disabled = true; out.innerHTML = '<p class="muted">Sending\u2026</p>';
+    sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: true } }).then(function (r) {
+      if (r.error) { out.innerHTML = '<div class="fb no">' + esc(r.error.message) + '</div>'; b.disabled = false; return; }
+      signEmail = em; next();
+    });
+  }
   function renderSignin() {
     var el = $('v-signin');
     if (!BACKEND) { el.innerHTML = '<div class="stack" style="max-width: 560px"><h1 class="sm">Sign in</h1><p class="note">Test build: accounts are not connected in this preview, so your progress stays in this browser.</p></div>'; return; }
@@ -1716,7 +1809,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         (isMember() ? '<p>Unlimited membership is active.' + (MANAGE_LINK ? ' <a href="' + esc(MANAGE_LINK) + '">Manage or cancel your subscription</a>.' : '') + '</p>' : '') +
         '<p class="muted">' + Object.keys(acct.ent).filter(function (k) { return k !== 'all'; }).length + ' course' + (Object.keys(acct.ent).filter(function (k) { return k !== 'all'; }).length === 1 ? '' : 's') + ' bought · ' + acct.certs.length + ' certificate' + (acct.certs.length === 1 ? '' : 's') + ' earned</p>' +
         '<div class="row"><a class="btn" href="#certificate">My certificates</a><a class="btn ghost" href="#courses">Courses</a><button class="btn ghost" type="button" id="sign-out">Sign out</button></div></div>';
-      $('sign-out').addEventListener('click', function () { sb.auth.signOut().then(function () { acct.user = null; loadAccount(function () { location.hash = 'home'; }); }); });
+      $('sign-out').addEventListener('click', function () { sb.auth.signOut().then(function () { if (!unsaved().length) { state.prog = {}; state.name = ''; state.owner = null; save(); } acct.user = null; onServer = {}; loadAccount(function () { location.hash = 'home'; }); }); });
       return;
     }
     if (!signEmail) {
@@ -1724,13 +1817,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         '<form id="email-form" class="stack"><div class="field"><label for="sign-email">Email address</label><input id="sign-email" type="email" autocomplete="email" required></div>' +
         '<div class="row"><button class="btn" type="submit">Email me a code</button></div><div id="sign-out-msg" aria-live="polite"></div></form></div>';
       $('email-form').addEventListener('submit', function (e) {
-        e.preventDefault(); var em = $('sign-email').value.trim().toLowerCase(), out = $('sign-out-msg'), b = e.target.querySelector('button');
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { out.innerHTML = '<div class="fb no">Enter a valid email address.</div>'; return; }
-        b.disabled = true; out.innerHTML = '<p class="muted">Sending\u2026</p>';
-        sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: true } }).then(function (r) {
-          if (r.error) { out.innerHTML = '<div class="fb no">' + esc(r.error.message) + '</div>'; b.disabled = false; return; }
-          signEmail = em; renderSignin();
-        });
+        e.preventDefault(); sendCode($('sign-email').value, $('sign-out-msg'), e.target.querySelector('button'), renderSignin);
       });
       return;
     }
@@ -1746,7 +1833,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       sb.auth.verifyOtp({ email: signEmail, token: code, type: 'email' }).then(function (r) {
         if (r.error || !r.data || !r.data.user) { out.innerHTML = '<div class="fb no">That code didn\u2019t work. Check it, or go back and request a new one.</div>'; b.disabled = false; return; }
         acct.user = r.data.user; signEmail = '';
-        var ca = Date.parse(r.data.user.created_at || ''); if (ca && Date.now() - ca < 15 * 60 * 1000) track('signup');
+        var ca = Date.parse(r.data.user.created_at || ''); if (ca && Date.now() - ca < 15 * 60 * 1000) { track('signup'); saveSource(); }
         loadAccount(afterSignIn);
       });
     });
@@ -1798,7 +1885,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (a.dataset.nav === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     trackView(v);
-    if ($('home-cta')) { $('home-cta').textContent = signedIn() ? 'Browse courses' : 'Start free, no card needed'; $('home-cta').setAttribute('href', signedIn() ? '#courses' : '#signin'); }
+    if ($('home-cta')) { $('home-cta').textContent = signedIn() ? 'Browse courses' : 'Start lesson 1 free, no sign-up'; $('home-cta').setAttribute('href', '#courses'); }
     if (v === 'home') renderHome();
     if (v === 'courses') renderCourses();
     if (v === 'course') renderCourse();
@@ -1818,7 +1905,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (jumpList && $('course-list')) setTimeout(function () { var cl = $('course-list'); window.scrollTo(0, Math.max(0, cl.getBoundingClientRect().top + window.pageYOffset - 16)); }, 0);
   }
   var HERO = {
-    student: ['Land the internship with skills you can <span class="hl">prove</span>.', '30-minute courses in what recruiters ask about, each ending with a certificate and a link anyone can check.'],
+    student: ['Land the internship with skills you can <span class="hl">prove</span>.', 'Short guided courses in what recruiters ask about, each ending with a certificate and a link anyone can check.'],
     pro: ['Learn the next skill for your career, and <span class="hl">prove</span> it.', 'Short, practical courses for working professionals, from leading a team to reading a balance sheet, each with a certificate anyone can verify.']
   };
   var TINTS = ['#DCE8DC', '#F7E6B5', '#E6E2F4', '#F6DCD2', '#D6E6EE', '#EFE3D0'];
